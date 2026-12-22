@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Трофимова Кристина — портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Rubik:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fff8ec;
+    --yellow: #ffd23f;
+    --yellow-deep: #ffb703;
+    --pink: #ff7bac;
+    --pink-deep: #f6427f;
+    --pink-soft: #ffdce9;
+    --ink: #2b0d1c;
+    --shadow: 5px 5px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Rubik", Arial, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+    /* фон в горошек */
+    background-image:
+      radial-gradient(circle, rgba(255,123,172,.22) 2.2px, transparent 2.6px),
+      radial-gradient(circle, rgba(255,210,63,.28) 2.2px, transparent 2.6px);
+    background-size: 46px 46px, 46px 46px;
+    background-position: 0 0, 23px 23px;
+  }
+  h1, h2, h3 { font-family: "Unbounded", "Rubik", sans-serif; line-height: 1.15; margin: 0; }
+  p { margin: 0 0 14px; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--pink); color: #fff; }
+
+  /* ---------- Шапка-афиша ---------- */
+  header.topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 20px;
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .topbar .logo-tag {
+    background: var(--yellow); color: var(--ink);
+    font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 14px;
+    padding: 5px 12px; border-radius: 999px;
+    border: 2px solid var(--paper);
+    transform: rotate(-2deg);
+  }
+  .topbar nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .topbar nav a {
+    font-size: 13px; font-weight: 500;
+    padding: 5px 12px; border-radius: 999px;
+    border: 2px solid transparent;
+    transition: all .2s;
+  }
+  .topbar nav a:hover {
+    border-color: var(--pink);
+    color: var(--pink);
+    transform: rotate(-2deg);
+  }
+  .topbar nav a:nth-child(even):hover { border-color: var(--yellow); color: var(--yellow); transform: rotate(2deg); }
+
+  /* ---------- Герой ---------- */
+  .hero {
+    position: relative;
+    padding: clamp(60px, 9vw, 110px) 6vw clamp(70px, 10vw, 120px);
+    text-align: center;
+  }
+  .hero .hello-chip {
+    display: inline-block;
+    background: var(--pink); color: #fff;
+    font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 14px;
+    padding: 8px 20px; border-radius: 999px;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-3deg);
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 8.5vw, 96px);
+    font-weight: 800;
+    letter-spacing: -.01em;
+    margin-bottom: 10px;
+  }
+  .hero h1 .pink { color: var(--pink-deep); }
+  .hero h1 .yellow-hl {
+    background: linear-gradient(180deg, transparent 58%, var(--yellow) 58%);
+    padding: 0 8px;
+  }
+  .hero .sub {
+    font-size: clamp(16px, 2.6vw, 21px);
+    max-width: 640px; margin: 0 auto 30px;
+  }
+  .hero .hero-facts {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+  }
+  .hero .hero-facts span {
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-weight: 600; font-size: 14.5px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .2s;
+  }
+  .hero .hero-facts span:nth-child(odd):hover { transform: rotate(-3deg) scale(1.06); background: var(--yellow); }
+  .hero .hero-facts span:nth-child(even):hover { transform: rotate(3deg) scale(1.06); background: var(--pink-soft); }
+
+  /* плавающие фигуры */
+  .float-shape {
+    position: absolute; z-index: -1;
+    border: 3px solid var(--ink);
+    animation: bob 5s ease-in-out infinite;
+  }
+  .float-shape.s1 { width: 110px; height: 110px; background: var(--yellow); border-radius: 50%; top: 40px; left: 6vw; }
+  .float-shape.s2 { width: 80px; height: 80px; background: var(--pink); border-radius: 24px; top: 120px; right: 8vw; animation-delay: 1.2s; transform: rotate(15deg); }
+  .float-shape.s3 { width: 60px; height: 60px; background: var(--pink-soft); border-radius: 50%; bottom: 60px; left: 12vw; animation-delay: 2.1s; }
+  .float-shape.s4 { width: 96px; height: 96px; background: var(--yellow-deep); border-radius: 30px; bottom: 30px; right: 10vw; animation-delay: .6s; transform: rotate(-12deg); }
+  @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+
+  /* ---------- Бегущая строка ---------- */
+  .ticker {
+    background: var(--ink);
+    overflow: hidden;
+    padding: 12px 0;
+    transform: rotate(-1.2deg) scale(1.02);
+    white-space: nowrap;
+  }
+  .ticker-track { display: inline-block; animation: marquee 24s linear infinite; }
+  .ticker b {
+    font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 16px;
+    color: var(--yellow);
+    padding: 0 20px;
+  }
+  .ticker b i { color: var(--pink); font-style: normal; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- Секции ---------- */
+  main { max-width: 1000px; margin: 0 auto; padding: 0 5vw; }
+  section { padding: clamp(56px, 8vw, 96px) 0; }
+  .sec-title { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; flex-wrap: wrap; }
+  .sec-title h2 {
+    font-size: clamp(26px, 4.6vw, 42px);
+    font-weight: 800;
+  }
+  .sec-title .tag-num {
+    font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 14px;
+    background: var(--yellow); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 999px;
+    padding: 6px 16px;
+    box-shadow: var(--shadow-sm);
+    transform: rotate(-3deg);
+  }
+  .sec-title .underline {
+    height: 12px; border-radius: 999px;
+    background: repeating-linear-gradient(90deg, var(--pink) 0 18px, transparent 18px 26px);
+    flex: 0 0 auto;
+  }
+
+  /* ---------- Bento-факты ---------- */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+  }
+  .cell {
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: transform .25s;
+  }
+  .cell:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+  .cell.y { background: var(--yellow); }
+  .cell.p { background: var(--pink); color: #fff; }
+  .cell.ps { background: var(--pink-soft); }
+  .cell.w { background: #fff; }
+  .cell.ink { background: var(--ink); color: var(--paper); }
+  .cell .emoji { font-size: 34px; margin-bottom: 10px; display: inline-block; }
+  .cell h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .cell p { margin: 0; font-size: 14.5px; }
+  .cell.big { grid-column: span 4; }
+  .cell.mid { grid-column: span 2; }
+  .cell.third { grid-column: span 2; }
+
+  /* ---------- О себе ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 26px; align-items: start; }
+  .about-text { font-size: 16.5px; }
+  .about-text .lead {
+    font-family: "Unbounded", sans-serif;
+    font-size: clamp(17px, 2.4vw, 21px);
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .about-text .lead mark {
+    background: var(--yellow);
+    padding: 0 6px; border-radius: 6px;
+  }
+  .stick-note {
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 6px 6px 22px 6px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transform: rotate(2.5deg);
+    font-size: 15px;
+  }
+  .stick-note.pink { background: var(--pink-soft); transform: rotate(-2deg); margin-top: 22px; }
+  .stick-note b { font-family: "Unbounded", sans-serif; font-size: 13px; display: block; margin-bottom: 8px; }
+
+  /* ---------- Путь ---------- */
+  .road { position: relative; padding-left: 0; }
+  .stop {
+    display: grid; grid-template-columns: auto 1fr; gap: 20px;
+    align-items: start;
+    margin-bottom: 26px;
+  }
+  .stop .km {
+    font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 14px;
+    background: #fff;
+    border: 3px solid var(--ink); border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    min-width: 96px;
+    transform: rotate(-2deg);
+  }
+  .stop:nth-child(even) .km { background: var(--yellow); transform: rotate(2deg); }
+  .stop:nth-child(3n) .km { background: var(--pink); color: #fff; }
+  .stop .body {
+    background: #fff;
+    border: 3px solid var(--ink); border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stop h3 { font-size: 18px; margin-bottom: 6px; }
+  .stop p { margin: 0; font-size: 15px; color: #4c2136; }
+
+  /* ---------- Навыки ---------- */
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .skill {
+    background: #fff;
+    border: 3px solid var(--ink); border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s;
+  }
+  .skill:hover { transform: rotate(-1.5deg) translateY(-4px); }
+  .skill .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 10px; }
+  .skill h3 { font-size: 15.5px; }
+  .skill .pct {
+    font-family: "Unbounded", sans-serif; font-weight: 800; font-size: 13px;
+    background: var(--pink); color: #fff;
+    padding: 3px 10px; border-radius: 999px; border: 2px solid var(--ink);
+  }
+  .skill .bar { height: 14px; background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+  .skill .bar i {
+    display: block; height: 100%; width: 0;
+    background: repeating-linear-gradient(90deg, var(--yellow) 0 12px, var(--pink) 12px 24px);
+    transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+  }
+  .skill .note { margin: 10px 0 0; font-size: 13.5px; color: #6b4557; }
+
+  /* ---------- Увлечения: стикеры ---------- */
+  .hobby-cloud { display: flex; flex-wrap: wrap; gap: 14px; }
+  .sticker {
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-weight: 600; font-size: 15px;
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s, background .25s;
+    cursor: default;
+  }
+  .sticker:hover { transform: rotate(-4deg) scale(1.07); background: var(--yellow); }
+  .sticker.pink:hover { background: var(--pink); color: #fff; }
+  .hobby-detail { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .hobby-cell {
+    background: #fff;
+    border: 3px solid var(--ink); border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .hobby-cell .ico { font-size: 28px; margin-bottom: 8px; }
+  .hobby-cell h3 { font-size: 16px; margin-bottom: 6px; }
+  .hobby-cell p { margin: 0; font-size: 14px; color: #4c2136; }
+
+  /* ---------- Любимое ---------- */
+  .fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .fav {
+    border: 3px solid var(--ink); border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .fav:nth-child(4n+1) { background: var(--yellow); }
+  .fav:nth-child(4n+2) { background: var(--pink-soft); }
+  .fav:nth-child(4n+3) { background: #fff; }
+  .fav:nth-child(4n+4) { background: var(--pink); color: #fff; }
+  .fav .k {
+    font-family: "Unbounded", sans-serif; font-size: 11.5px; font-weight: 800;
+    letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .fav p { margin: 0; font-size: 14.5px; font-weight: 500; }
+
+  /* ---------- Мечты ---------- */
+  .dream-banner {
+    background: var(--ink); color: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: var(--radius);
+    padding: clamp(26px, 5vw, 44px);
+    box-shadow: 8px 8px 0 var(--yellow);
+    font-family: "Unbounded", sans-serif;
+    font-size: clamp(18px, 3vw, 27px);
+    line-height: 1.5;
+    position: relative;
+  }
+  .dream-banner em { color: var(--yellow); font-style: normal; }
+  .dream-banner .pink-word { color: var(--pink); }
+  .dream-list { margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .dream {
+    background: #fff;
+    border: 3px solid var(--ink); border-radius: 999px 999px var(--radius) var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    font-size: 15px;
+  }
+  .dream b { font-family: "Unbounded", sans-serif; font-size: 14px; display: block; margin-bottom: 6px; }
+
+  /* ---------- Контакты ---------- */
+  .contact-zone { text-align: center; }
+  .contact-card {
+    display: inline-block;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    border-radius: 26px;
+    padding: clamp(26px, 5vw, 46px);
+    box-shadow: var(--shadow);
+    transform: rotate(-1.5deg);
+  }
+  .contact-card h3 { font-size: clamp(19px, 3vw, 26px); margin-bottom: 10px; }
+  .contact-card p { color: #4c2136; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff;
+    border: 3px solid var(--ink); border-radius: 999px;
+    padding: 12px 24px;
+    font-weight: 700; font-size: 16px;
+    box-shadow: var(--shadow-sm);
+    transition: all .2s;
+  }
+  .contact-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--pink); color: #fff; }
+
+  /* ---------- Футер ---------- */
+  footer {
+    margin-top: 40px;
+    background: var(--pink);
+    border-top: 3px solid var(--ink);
+    padding: 26px 20px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  footer b { font-family: "Unbounded", sans-serif; font-size: 13px; }
+  footer .yt { color: var(--yellow); }
+
+  /* ---------- Появление ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 760px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .cell.big, .cell.mid { grid-column: span 2; }
+    .about-grid { grid-template-columns: 1fr; }
+    .float-shape { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .ticker-track, .float-shape { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="logo-tag">К·С·Т</span>
+  <nav>
+    <a href="#about">О себе</a>
+    <a href="#facts">Факты</a>
+    <a href="#path">Мой путь</a>
+    <a href="#skills">Навыки</a>
+    <a href="#hobbies">Увлечения</a>
+    <a href="#fav">Любимое</a>
+    <a href="#dreams">Мечты</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<!-- ============ ГЕРОЙ ============ -->
+<div class="hero">
+  <span class="float-shape s1"></span>
+  <span class="float-shape s2"></span>
+  <span class="float-shape s3"></span>
+  <span class="float-shape s4"></span>
+  <span class="hello-chip">Привет! 👋 Меня зовут…</span>
+  <h1>Кристина <span class="pink">Трофимова</span><br><span class="yellow-hl">и это моё портфолио</span></h1>
+  <p class="sub">Студентка 1 курса ВСГИК из маленького села с большой историей. Приехала из Забайкалья в Улан-Удэ — учиться создавать события, которые запоминаются.</p>
+  <div class="hero-facts">
+    <span>🎂 07.05.2008</span>
+    <span>🌾 с. Красный Чикой</span>
+    <span>🎓 ВСГИК, 1 курс</span>
+    <span>📍 Улан-Удэ</span>
+    <span>✨ менеджер СКД</span>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <b>Забайкальский край <i>✦</i> река Чикой <i>✦</i> студенчество <i>✦</i> творчество <i>✦</i> организация событий <i>✦</i> Улан-Удэ <i>✦</i> мечты сбываются <i>✦</i></b>
+    <b>Забайкальский край <i>✦</i> река Чикой <i>✦</i> студенчество <i>✦</i> творчество <i>✦</i> организация событий <i>✦</i> Улан-Удэ <i>✦</i> мечты сбываются <i>✦</i></b>
+  </div>
+</div>
+
+<main>
+
+  <!-- ============ О СЕБЕ ============ -->
+  <section id="about">
+    <div class="sec-title reveal">
+      <span class="tag-num">01</span>
+      <h2>О себе</h2>
+      <span class="underline" style="width:120px"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="lead">Меня зовут <mark>Трофимова Кристина Сергеевна</mark> — я родилась 7 мая 2008 года в селе Красный Чикой Забайкальского края, а сейчас учусь в Улан-Удэ, в Восточно-Сибирском государственном институте культуры.</p>
+        <p>Мой маленький городок в горах научил меня главному: интересно там, где ты сам создаёшь движение. В селе, чтобы встретиться с друзьями, нужно специально ехать — поэтому каждое событие там становится маленьким праздником. Наверное, отсюда и любовь к организации: я видела, как люди сами придумывают концерты, ярмарки и посиделки, — и захотела делать это профессионально.</p>
+        <p>На первом курсе я поняла: менеджмент социально-культурной деятельности — это не «бумажки и отчёты», а возможность собрать людей вокруг идеи. Я учусь планировать события, работать с командой и оформлять всё так, чтобы было и красиво, и по делу.</p>
+        <p>Я из тех, кто верит, что энергия и доброжелательность — тоже профессиональные навыки. Со мной спокойно: если я что-то пообещала — сделаю, если взялась за идею — доведу до конца.</p>
+      </div>
+      <div class="reveal">
+        <div class="stick-note">
+          <b>📌 Коротко обо мне</b>
+          Родилась в Красном Чикойском — выросла среди сопок, тайги и реки Чикой. Учусь в Улан-Удэ. Люблю идеи, людей и красивые детали.
+        </div>
+        <div class="stick-note pink">
+          <b>💗 Мой принцип</b>
+          «Если хочешь, чтобы вокруг было интересно — стань этим интересом».
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ФАКТЫ ============ -->
+  <section id="facts">
+    <div class="sec-title reveal">
+      <span class="tag-num">02</span>
+      <h2>Факты в клеточках</h2>
+    </div>
+    <div class="bento">
+      <div class="cell y big reveal">
+        <span class="emoji">🏔️</span>
+        <h3>Красный Чикой — моя точка на карте</h3>
+        <p>Село на реке Чикой, у самой границы с Монголией, в окружении хребтов и тайги. Здесь я научилась видеть красоту в простом: рассвет над сопками, звёздное небо без огней города, первая весенняя капель.</p>
+      </div>
+      <div class="cell p mid reveal">
+        <span class="emoji">♊</span>
+        <h3>7 мая</h3>
+        <p>Телец по знаку зодиака: упорная, надёжная и знающая себе цену.</p>
+      </div>
+      <div class="cell w third reveal">
+        <span class="emoji">🚂</span>
+        <h3>Переезд</h3>
+        <p>Из Забайкалья в Улан-Удэ — самый смелый шаг в моей жизни.</p>
+      </div>
+      <div class="cell ps third reveal">
+        <span class="emoji">🎓</span>
+        <h3>ВСГИК</h3>
+        <p>Направление «Менеджмент социально-культурной деятельности», 1 курс.</p>
+      </div>
+      <div class="cell ink third reveal">
+        <span class="emoji">🔥</span>
+        <h3>Характер</h3>
+        <p>Энергичная, отзывчивая, не боюсь брать инициативу.</p>
+      </div>
+      <div class="cell y third reveal">
+        <span class="emoji">🎯</span>
+        <h3>Суперсила</h3>
+        <p>Умею находить общий язык с любым человеком за пять минут.</p>
+      </div>
+      <div class="cell p third reveal">
+        <span class="emoji">📚</span>
+        <h3>2026 год</h3>
+        <p>Окончила школу и поступила в институт культуры — мечта стала планом.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ МОЙ ПУТЬ ============ -->
+  <section id="path">
+    <div class="sec-title reveal">
+      <span class="tag-num">03</span>
+      <h2>Мой путь</h2>
+    </div>
+    <div class="road">
+      <div class="stop reveal">
+        <div class="km">2008</div>
+        <div class="body">
+          <h3>Красный Чикой · старт</h3>
+          <p>Родилась 7 мая в селе на реке Чикой. Первые воспоминания — утренний туман над рекой и бабушкины пироги по большим праздникам.</p>
+        </div>
+      </div>
+      <div class="stop reveal">
+        <div class="km">школа</div>
+        <div class="body">
+          <h3>Школьные годы</h3>
+          <p>Активистка: концерты, конкурсы, оформление праздников. В маленькой школе каждый «умеет всё» — и это выработало привычку брать на себя и сцену, и кулисы одновременно.</p>
+        </div>
+      </div>
+      <div class="stop reveal">
+        <div class="km">выбор</div>
+        <div class="body">
+          <h3>Одно решение — на всю жизнь</h3>
+          <p>Поняла: мне интересна не отдельная профессия, а роль человека, который соединяет людей с культурой. Так появился выбор направления «Менеджмент СКД».</p>
+        </div>
+      </div>
+      <div class="stop reveal">
+        <div class="km">2026</div>
+        <div class="body">
+          <h3>Поступление в ВСГИК</h3>
+          <p>Окончила 11 классов, собрала документы и уехала из родного края учиться в Улан-Удэ — в один из главных творческих вузов Востока России.</p>
+        </div>
+      </div>
+      <div class="stop reveal">
+        <div class="km">сейчас</div>
+        <div class="body">
+          <h3>Первый курс · погружение</h3>
+          <p>Учусь, участвую в студенческой жизни, знакомлюсь с культурной средой Бурятии и каждый день открываю что-то новое — от буддийских дацанов до студенческих сценариев.</p>
+        </div>
+      </div>
+      <div class="stop reveal">
+        <div class="km">впереди</div>
+        <div class="body">
+          <h3>Планы больших масштабов</h3>
+          <p>Хочу вернуться в Забайкальский край с идеями и проектами: чтобы в Красном Чикойском тоже жили яркие фестивали, и у местных ребят были те же возможности, что в большом городе.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ НАВЫКИ ============ -->
+  <section id="skills">
+    <div class="sec-title reveal">
+      <span class="tag-num">04</span>
+      <h2>Что я умею</h2>
+    </div>
+    <div class="skills">
+      <div class="skill reveal">
+        <div class="head"><h3>Организация мероприятий</h3><span class="pct">80%</span></div>
+        <div class="bar"><i data-w="80"></i></div>
+        <p class="note">Сценарный план, тайминг, распределение ролей</p>
+      </div>
+      <div class="skill reveal">
+        <div class="head"><h3>Общение и работа с людьми</h3><span class="pct">90%</span></div>
+        <div class="bar"><i data-w="90"></i></div>
+        <p class="note">Нахожу подход и к первокурснику, и к строгой комиссии</p>
+      </div>
+      <div class="skill reveal">
+        <div class="head"><h3>Презентации и оформление</h3><span class="pct">75%</span></div>
+        <div class="bar"><i data-w="75"></i></div>
+        <p class="note">Слайды, афиши, анонсы — быстро и со вкусом</p>
+      </div>
+      <div class="skill reveal">
+        <div class="head"><h3>Командная работа</h3><span class="pct">85%</span></div>
+        <div class="bar"><i data-w="85"></i></div>
+        <p class="note">Умею и вести, и поддерживать — смотря что нужно проекту</p>
+      </div>
+      <div class="skill reveal">
+        <div class="head"><h3>Тайм-менеджмент</h3><span class="pct">78%</span></div>
+        <div class="bar"><i data-w="78"></i></div>
+        <p class="note">Учёба + активность + личное время — баланс держу</p>
+      </div>
+      <div class="skill reveal">
+        <div class="head"><h3>Английский язык</h3><span class="pct">70%</span></div>
+        <div class="bar"><i data-w="70"></i></div>
+        <p class="note">Читаю и общаюсь, продолжаю развивать</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ УВЛЕЧЕНИЯ ============ -->
+  <section id="hobbies">
+    <div class="sec-title reveal">
+      <span class="tag-num">05</span>
+      <h2>Увлечения</h2>
+    </div>
+    <div class="hobby-cloud reveal">
+      <span class="sticker">🎨 творчество</span>
+      <span class="sticker pink">📸 фотография</span>
+      <span class="sticker">🎧 музыка</span>
+      <span class="sticker pink">📖 книги</span>
+      <span class="sticker">🎬 фильмы</span>
+      <span class="sticker pink">🍪 выпечка</span>
+      <span class="sticker">🚶 прогулки</span>
+      <span class="sticker pink">🗓 планирование</span>
+      <span class="sticker">🧩 настольные игры</span>
+      <span class="sticker pink">✈️ путешествия</span>
+    </div>
+    <div class="hobby-detail">
+      <div class="hobby-cell reveal">
+        <div class="ico">📸</div>
+        <h3>Фотография на телефон</h3>
+        <p>Снимаю моменты студенческой жизни и красоты Бурятии. Считаю, что хороший кадр — это умение заметить, а не наличие дорогой камеры.</p>
+      </div>
+      <div class="hobby-cell reveal">
+        <div class="ico">🎧</div>
+        <h3>Музыка под настроение</h3>
+        <p>У меня есть плейлисты буквально на каждый случай: для учёбы, для дороги, для вдохновения и для «сделать дедлайн сегодня».</p>
+      </div>
+      <div class="hobby-cell reveal">
+        <div class="ico">📖</div>
+        <h3>Чтение</h3>
+        <p>Люблю современные романы и нон-фикшн о творчестве. Книга для меня — способ посмотреть на мир чужими глазами.</p>
+      </div>
+      <div class="hobby-cell reveal">
+        <div class="ico">🍪</div>
+        <h3>Домашняя выпечка</h3>
+        <p>Пеку пироги и печенье по семейным рецептам из Забайкалья. Студенческое общежитие уже оценило 😉</p>
+      </div>
+      <div class="hobby-cell reveal">
+        <div class="ico">🧩</div>
+        <h3>Настольные игры</h3>
+        <p>Отличный способ познакомиться с одногруппниками: за партией в «Имаджинариум» люди раскрываются быстрее, чем на семинаре.</p>
+      </div>
+      <div class="hobby-cell reveal">
+        <div class="ico">🗓</div>
+        <h3>Планирование всего</h3>
+        <p>Веду ежедневник и списки идей. Считаю, что красивый план — половина успеха любого проекта.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЛЮБИМОЕ ============ -->
+  <section id="fav">
+    <div class="sec-title reveal">
+      <span class="tag-num">06</span>
+      <h2>Моё любимое</h2>
+    </div>
+    <div class="fav-grid">
+      <div class="fav reveal">
+        <div class="k">Время года</div>
+        <p>Ранняя осень — когда тайга в Забайкалье становится золотой</p>
+      </div>
+      <div class="fav reveal">
+        <div class="k">Вкус из детства</div>
+        <p>Бабушкины буузы и чай с молоком по-забайкальски</p>
+      </div>
+      <div class="fav reveal">
+        <div class="k">Место силы</div>
+        <p>Высокий берег Чикоя на закате</p>
+      </div>
+      <div class="fav reveal">
+        <div class="k">Фильмы</div>
+        <p>Тёплое кино, после которого хочется обнять близких</p>
+      </div>
+      <div class="fav reveal">
+        <div class="k">Музыка</div>
+        <p>Поп, инди и то, что поют у костра под гитару</p>
+      </div>
+      <div class="fav reveal">
+        <div class="k">Плейлист-настроение</div>
+        <p>«Пока еду на пары» — бодрые треки и планы на день</p>
+      </div>
+      <div class="fav reveal">
+        <div class="k">Часть города</div>
+        <p>Набережная Уды — туда иду, когда нужны свежие мысли</p>
+      </div>
+      <div class="fav reveal">
+        <div class="k">Время суток</div>
+        <p>Раннее утро: тишина, в которой рождаются идеи</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ МЕЧТЫ И ЦЕЛИ ============ -->
+  <section id="dreams">
+    <div class="sec-title reveal">
+      <span class="tag-num">07</span>
+      <h2>Мечты и цели</h2>
+    </div>
+    <div class="dream-banner reveal">
+      Я хочу стать специалистом, который умеет <em>соединять людей с культурой</em> — и доказать, что даже из маленького села можно приехать в большой мир и <span class="pink-word">оставить в нём след</span>.
+    </div>
+    <div class="dream-list">
+      <div class="dream reveal"><b>🎓 Учёба на отлично</b>Освоить профессию на самом высоком уровне — от теории СКД до реальных проектов.</div>
+      <div class="dream reveal"><b>🎪 Первый свой фестиваль</b>Организовать студенческое событие от идеи до аплодисментов — уже на 2–3 курсе.</div>
+      <div class="dream reveal"><b>🌾 Проект для малой родины</b>Вернуться в Забайкалье с культурным проектом для Красного Чикойского.</div>
+      <div class="dream reveal"><b>✈️ Увидеть мир</b>Побывать в разных городах и странах — и привезти оттуда не только сувениры, а идеи.</div>
+      <div class="dream reveal"><b>🤝 Своя команда</b>Найти единомышленников, с которыми большие замыслы превращаются в проекты.</div>
+      <div class="dream reveal"><b>💫 Оставаться собой</b>Расти профессионально, но не терять сердечность и веру в людей.</div>
+    </div>
+  </section>
+
+  <!-- ============ КОНТАКТЫ ============ -->
+  <section id="contacts" class="contact-zone">
+    <div class="sec-title reveal" style="justify-content:center">
+      <span class="tag-num">08</span>
+      <h2>Связаться со мной</h2>
+    </div>
+    <div class="contact-card reveal">
+      <h3>Открыта к знакомствам и проектам 💬</h3>
+      <p>Хотите предложить идею, сотрудничество или просто познакомиться — пишите!</p>
+      <div class="contact-row">
+        <a class="contact-btn" href="mailto:kristina.trofimova@mail.ru">✉️ kristina.trofimova@mail.ru</a>
+        <a class="contact-btn" href="tel:+70000000000">📞 +7 (000) 000-00-00</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>Кристина Трофимова · 2026</b><br>
+  <span class="yt">Красный Чикой → Улан-Удэ · ВСГИК</span><br>
+  Сделано с любовью к родному краю ✦
+</footer>
+
+<script>
+  // Появление блоков при прокрутке
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Анимация полос навыков
+  (function () {
+    var bars = document.querySelectorAll('.skill .bar i');
+    setTimeout(function () {
+      bars.forEach(function (b) { b.style.width = b.getAttribute('data-w') + '%'; });
+    }, 450);
+  })();
+</script>
+
+</body>
+</html>
